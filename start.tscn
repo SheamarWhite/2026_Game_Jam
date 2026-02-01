@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bxsoyx23s14o7"]
+
+[ext_resource type="Script" uid="uid://be5pbc05fbbka" path="res://start.gd" id="1_ots34"]
+[ext_resource type="Texture2D" uid="uid://b3d5qekdgvg78" path="res://Intro Assets/intro_background.png" id="2_4a3qj"]
+[ext_resource type="Texture2D" uid="uid://ddpselg3actay" path="res://Intro Assets/intro_play_button.png" id="3_g38d0"]
+[ext_resource type="Texture2D" uid="uid://c4qvlw770wmd" path="res://Intro Assets/intro_play_button_selected.png" id="4_pob1m"]
+[ext_resource type="Texture2D" uid="uid://6rio4lwc6f0s" path="res://Intro Assets/intro_quit_button.png" id="5_gophc"]
+[ext_resource type="Texture2D" uid="uid://j6a278llmqpt" path="res://Intro Assets/intro_quit_button_selected.png" id="6_p0nl4"]
+
+[node name="start" type="Node2D" unique_id=692204140]
+script = ExtResource("1_ots34")
+
+[node name="IntroBackground" type="Sprite2D" parent="." unique_id=680355765]
+position = Vector2(955, 539)
+texture = ExtResource("2_4a3qj")
+
+[node name="Start" type="TextureButton" parent="." unique_id=528130696]
+offset_left = 398.0
+offset_top = 778.0
+offset_right = 889.0
+offset_bottom = 1009.0
+texture_normal = ExtResource("3_g38d0")
+texture_hover = ExtResource("4_pob1m")
+
+[node name="Label" type="Label" parent="Start" unique_id=870313252]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 74.0
+offset_right = 322.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 60
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="." unique_id=2072306399]
+offset_left = 988.0
+offset_top = 774.0
+offset_right = 1462.0
+offset_bottom = 1002.0
+texture_normal = ExtResource("5_gophc")
+texture_hover = ExtResource("6_p0nl4")
+
+[node name="Label" type="Label" parent="Quit" unique_id=84763410]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 74.0
+offset_right = 322.0
+offset_bottom = 157.0
+theme_override_font_sizes/font_size = 60
+text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
